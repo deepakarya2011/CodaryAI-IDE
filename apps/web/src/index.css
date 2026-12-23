@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-nexus-bg: #0d0f12;
+  --color-nexus-surface: #12151a;
+  --color-nexus-panel: #151921;
+  --color-nexus-elevated: #1c212b;
+  --color-nexus-border: #252b36;
+  --color-nexus-border-subtle: #1e232d;
+  --color-nexus-text: #e6e9ef;
+  --color-nexus-muted: #8b95a7;
+  --color-nexus-dim: #5c6577;
+  --color-nexus-accent: #4c8dff;
+  --color-nexus-accent-hover: #649dff;
+  --color-nexus-success: #2ea043;
+  --color-nexus-warn: #d29922;
+  --color-nexus-danger: #f85149;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  background-color: var(--color-nexus-bg);
+  color: var(--color-nexus-text);
+}
+
+/* Subtle IDE scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #252b36;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #353e4e;
+}

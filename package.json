@@ -1,0 +1,26 @@
+{
+  "name": "project-nexus",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Open-Source AI-Powered Browser Development Environment",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n shared,server,web -c cyan,green,magenta \"npm run dev -w @nexus/shared\" \"npm run dev -w @nexus/server\" \"npm run dev -w @nexus/web\"",
+    "dev:web": "npm run dev -w @nexus/web",
+    "dev:server": "npm run dev -w @nexus/server",
+    "dev:bridge": "npm run dev -w @nexus/bridge",
+    "dev:desktop": "npm run build -w @nexus/web && npm run build -w @nexus/desktop && npm run start -w @nexus/desktop",
+    "dist:win": "npm run build && npm run dist:win -w @nexus/desktop",
+    "build": "npm run build -w @nexus/shared && npm run build -w @nexus/local-db && npm run build -w @nexus/ai-core && npm run build -w @nexus/agent-engine && npm run build -w @nexus/server && npm run build -w @nexus/bridge && npm run build -w @nexus/web && npm run build -w @nexus/desktop",
+    "build:shared": "npm run build -w @nexus/shared && npm run build -w @nexus/local-db && npm run build -w @nexus/ai-core && npm run build -w @nexus/agent-engine",
+    "typecheck": "npm run typecheck -w @nexus/shared && npm run typecheck -w @nexus/local-db && npm run typecheck -w @nexus/ai-core && npm run typecheck -w @nexus/agent-engine && npm run typecheck -w @nexus/server && npm run typecheck -w @nexus/bridge && npm run typecheck -w @nexus/web && npm run typecheck -w @nexus/desktop",
+    "test": "npm run test -w @nexus/local-db && npm run test -w @nexus/ai-core && npm run test -w @nexus/agent-engine && npm run test -w @nexus/server && npm run test -w @nexus/bridge"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.8.2"
+  }
+}

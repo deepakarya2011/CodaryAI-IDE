@@ -1,0 +1,31 @@
+appId: dev.codaryai.ide
+productName: CodAryAI IDE
+electronVersion: 35.7.5
+copyright: Copyright © 2026 Project Nexus Contributors
+directories:
+  output: release
+files:
+  - dist/**/*
+  - package.json
+extraResources:
+  - from: ../web/dist
+    to: web
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  artifactName: CodAryAI-IDE-${version}-${arch}.${ext}
+nsis:
+  artifactName: CodAryAI-IDE-${version}-${arch}-Setup.${ext}
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  uninstallDisplayName: CodAryAI IDE
+portable:
+  artifactName: CodAryAI-IDE-${version}-${arch}-Portable.${ext}

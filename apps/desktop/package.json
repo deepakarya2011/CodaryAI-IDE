@@ -1,0 +1,28 @@
+{
+  "name": "@nexus/desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CodAryAI (Project Nexus) — Local-First Standalone Desktop AI IDE",
+  "author": "Project Nexus Contributors",
+  "type": "module",
+  "main": "./dist/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node -e \"require('fs').copyFileSync('src/preload.cjs','dist/preload.cjs')\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "electron .",
+    "dist:win": "npm run build && electron-builder --win --x64 --config electron-builder.yml"
+  },
+  "dependencies": {
+    "@nexus/agent-engine": "*",
+    "@nexus/ai-core": "*",
+    "@nexus/bridge": "*",
+    "@nexus/local-db": "*",
+    "@nexus/shared": "*",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.9",
+    "electron": "35.7.5",
+    "electron-builder": "^26.0.12"
+  }
+}

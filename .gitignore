@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+
+# Build outputs & packaged executables
+dist/
+build/
+release/
+coverage/
+*.exe
+*.blockmap
+*.nsis.7z
+*.tsbuildinfo
+.vite/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+credentials.vault
+.vault.key
+
+# Local SQLite databases
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Logs & temporary files
+*.log
+npm-debug.log*
+yarn-error.log*
+tmp/
+temp/
+
+# OS files
+.DS_Store
+Thumbs.db
